@@ -1,0 +1,201 @@
+---
+import Icon from "@/components/media/Icon.astro";
+import logo from "@/assets/logo/kiener-logo-white.svg";
+import { SITE_NAME, CONTACT, kienerUrl, sitePath } from "@/consts.ts";
+import { CATEGORIES } from "@/data/categories.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+
+const { render = true } = Astro.props;
+
+const kienerLinks = [
+  { label: "Over Kiener", href: sitePath("/over-kiener/") },
+  { label: "Alle producten", href: kienerUrl("/shop/", "footer") },
+  { label: "Brochure aanvragen", href: kienerUrl("/brochure-aanvragen/", "footer") },
+  { label: "Showroom", href: kienerUrl("/showroom/", "footer") },
+  { label: "Service", href: kienerUrl("/service/", "footer") },
+  { label: "Afspraak maken", href: kienerUrl("/afspraak-maken/", "footer") },
+];
+
+const legalLinks = [
+  { label: "Privacy Policy", href: kienerUrl("/privacy-policy/", "footer") },
+  { label: "Algemene voorwaarden", href: kienerUrl("/algemene-voorwaarden/", "footer") },
+];
+---
+
+{render && (
+  <footer class="footer_wrap theme-dark">
+    <div class="footer_inner">
+      <div class="footer_top">
+        <div class="footer_about">
+          <a class="footer_logo" href={sitePath("/")} aria-label={`${SITE_NAME}, naar de homepagina`}>
+            <Icon src={logo} variant="full-width" />
+          </a>
+          <p class="text-style-small footer_text">Kiener is onderdeel van Meneer Kooi</p>
+          <address class="text-style-small footer_address">
+            {CONTACT.street}<br />
+            {CONTACT.postalCode} {CONTACT.city}<br />
+            <a class="footer_link" href={CONTACT.phoneHref}>{CONTACT.phone}</a>
+          </address>
+        </div>
+        <nav class="footer_col" aria-label="Categorieën">
+          <p class="footer_title">Categorieën</p>
+          <ul class="footer_links">
+            {CATEGORIES.map((cat) => (
+              <li>
+                <a class="footer_link" href={kienerUrl(cat.path, "footer")}>{cat.title}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <nav class="footer_col" aria-label="Kiener">
+          <p class="footer_title">Kiener</p>
+          <ul class="footer_links">
+            {kienerLinks.map((link) => (
+              <li>
+                <a class="footer_link" href={link.href}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div class="footer_col">
+          <p class="footer_title">Liever even praten?</p>
+          <p class="text-style-small footer_text">
+            Bel ons of plan een afspraak. We denken graag met je mee, bij jou thuis of in onze showroom.
+          </p>
+          <ul class="footer_links">
+            <li><a class="footer_link" href={CONTACT.phoneHref}>Bel {CONTACT.phone}</a></li>
+            <li><a class="footer_link" href={kienerUrl("/contact/", "footer")}>Persoonlijk advies</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer_bottom">
+        <p class="footer_copyright text-style-small">
+          &copy; <span id="year">{new Date().getFullYear()}</span>&#160;{SITE_NAME}. Bekijk het volledige aanbod op{" "}
+          <a class="footer_link" href={kienerUrl("/", "footer")}>kiener.nl</a>
+        </p>
+        <ul class="footer_legal">
+          {legalLinks.map((link) => (
+            <li>
+              <a class="footer_link text-style-small" href={link.href}>{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </footer>
+)}
+
+<script>
+  const year = document.querySelector<HTMLSpanElement>("#year");
+
+  if (year) {
+    year.textContent = new Date().getFullYear().toString();
+  }
+</script>
+
+<style is:global>
+  @layer components {
+    .footer_wrap {
+      display: flex;
+      justify-content: center;
+      padding-block: var(--section-space-small);
+      padding-inline: var(--site-margin);
+      background-color: var(--background);
+      color: var(--text);
+    }
+
+    .footer_inner {
+      width: 100%;
+      max-width: var(--max-width-main);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-8);
+    }
+
+    .footer_top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-7) var(--site-gutter);
+      @media (width >= 48rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      @media (width >= 64rem) {
+        grid-template-columns: 1.3fr repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .footer_about,
+    .footer_col {
+      display: flex;
+      flex-direction: column;
+      align-items: start;
+      gap: var(--space-4);
+    }
+
+    .footer_logo {
+      display: block;
+      width: 8rem;
+      max-width: 100%;
+      transition: opacity var(--hover-duration) var(--hover-ease);
+      @media (hover: hover) {
+        &:hover {
+          opacity: 0.7;
+        }
+      }
+    }
+
+    .footer_title {
+      font-weight: var(--primary-medium);
+      color: var(--accent-500);
+    }
+
+    .footer_text,
+    .footer_address {
+      color: var(--text-2);
+      font-style: normal;
+      max-width: 36ch;
+    }
+
+    .footer_links {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      font-size: var(--text-small);
+    }
+
+    .footer_link {
+      color: var(--text);
+      text-decoration: none;
+      transition: color var(--hover-duration) var(--hover-ease);
+      @media (hover: hover) {
+        &:hover {
+          color: var(--accent-500);
+          text-decoration: underline;
+        }
+      }
+    }
+
+    .footer_bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-3) var(--space-6);
+      padding-top: var(--space-5);
+      border-top: var(--border-width) solid var(--border);
+    }
+
+    .footer_copyright {
+      color: var(--text-2);
+    }
+
+    .footer_legal {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+    }
+  }
+</style>

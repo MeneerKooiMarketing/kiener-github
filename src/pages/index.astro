@@ -1,0 +1,161 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/wrapper/Section.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
+import Grid from "@/components/wrapper/Grid.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Button from "@/components/Button.astro";
+import Card from "@/components/item/Card.astro";
+import Img from "@/components/media/Img.astro";
+import Overlay from "@/components/media/Overlay.astro";
+import hero from "@/assets/images/hero-thuja-driewieler.webp";
+import bedSfeer from "@/assets/images/hoog-laag-bed-sfeer.webp";
+import lunaSera from "@/assets/images/luna-sera-sfeer.webp";
+import { CATEGORIES } from "@/data/categories.ts";
+import { CONTACT, kienerUrl, sitePath } from "@/consts.ts";
+---
+
+<Layout
+  description="Kiener helpt je comfortabel en zelfstandig te wonen met stijlvolle hulpmiddelen, van hoog-laag bedden en sta-op stoelen tot rollators en scootmobielen. Bekijk alles op kiener.nl."
+>
+  {/* Hero */}
+  <Section theme="dark" paddingTop="large" paddingBottom="large">
+    <Img
+      slot="background"
+      src={hero}
+      alt="Vrouw fietst op een Kiener driewieler over de heide"
+      loading="eager"
+      fetchPriority="high"
+    />
+    <Overlay slot="background" variant="gradient" strength={70} />
+    <ContentWrapper>
+      <Eyebrow>Kiener, onderdeel van Meneer Kooi</Eyebrow>
+      <Heading tag="h1" variant="display" maxWidth={16}>Zin in morgen!</Heading>
+      <Paragraph variant="large" maxWidth={52}>
+        Kiener helpt je om comfortabel en zelfstandig te blijven wonen. Met hulpmiddelen die mooi zijn om
+        te zien, prettig in gebruik en die passen bij hoe jij wilt leven.
+      </Paragraph>
+      <ButtonWrapper>
+        <Button href={sitePath("/#categorieen")}>Ontdek de categorieën</Button>
+        <Button href={kienerUrl("/afspraak-maken/", "home-hero")} emphasis="secondary">
+          Plan een afspraak
+        </Button>
+      </ButtonWrapper>
+    </ContentWrapper>
+  </Section>
+
+  {/* Categorieën */}
+  <Section id="categorieen">
+    <ContentWrapper>
+      <Eyebrow>Categorieën</Eyebrow>
+      <Heading tag="h2">Waar kunnen we je mee helpen?</Heading>
+      <Paragraph maxWidth={52}>
+        Kies een categorie en bekijk het complete aanbod op kiener.nl. Daar vind je per product alle
+        details, prijzen en de mogelijkheid om direct advies te vragen.
+      </Paragraph>
+    </ContentWrapper>
+    <Grid small={2} large={3}>
+      {CATEGORIES.map((cat) => (
+        <Card
+          variant="stacked"
+          image={cat.image}
+          imageAlt={cat.alt}
+          heading={cat.title}
+          text={cat.text}
+          buttonLabel={`Bekijk ${cat.title.toLowerCase()}`}
+          buttonHref={kienerUrl(cat.path, "home-categorie")}
+        />
+      ))}
+    </Grid>
+    <ButtonWrapper>
+      <Button href={kienerUrl("/shop/", "home-categorie")}>Bekijk alle producten op kiener.nl</Button>
+    </ButtonWrapper>
+  </Section>
+
+  {/* Abonnement */}
+  <Section theme="brand">
+    <ContentWrapper variant="columns">
+      <Eyebrow>Hoog-laag bed abonnement</Eyebrow>
+      <Heading tag="h2">Een luxe hoog-laag bed voor € 99 per maand</Heading>
+      <Paragraph>
+        Liever niet in één keer een groot bedrag uitgeven? Met het Kiener-abonnement slaap je op een
+        comfortabel hoog-laag bed voor een vast bedrag per maand. Ons eigen team bezorgt en monteert het
+        bed bij je thuis, zodat jij er meteen van kunt genieten.
+      </Paragraph>
+      <ButtonWrapper>
+        <Button href={kienerUrl("/product/kiener-abonnement/", "home-abonnement")}>
+          Bekijk het abonnement
+        </Button>
+      </ButtonWrapper>
+      <Img slot="column2" src={bedSfeer} alt="Hoog-laag bed van Kiener in een sfeervolle slaapkamer" />
+    </ContentWrapper>
+  </Section>
+
+  {/* Waarom Kiener */}
+  <Section>
+    <ContentWrapper>
+      <Eyebrow>Waarom Kiener</Eyebrow>
+      <Heading tag="h2">Persoonlijk, dichtbij en met kennis van zaken</Heading>
+    </ContentWrapper>
+    <Grid small={2} large={4}>
+      <Card
+        heading="Advies bij jou thuis"
+        text="Een adviseur komt bij je langs en kijkt samen met jou wat past bij je huis en je dagelijkse ritme."
+      />
+      <Card
+        heading="Bezorgd en gemonteerd"
+        text="Ons eigen team brengt je nieuwe hulpmiddel thuis, zet het op en legt rustig uit hoe alles werkt."
+      />
+      <Card
+        heading="Showroom in Drachten"
+        text="Zelf zitten, liggen en uitproberen? In onze showroom ervaar je in alle rust wat bij je past."
+      />
+      <Card
+        heading="De kennis van Meneer Kooi"
+        text="Achter Kiener staat Meneer Kooi, al jaren een vertrouwde naam bij zorgorganisaties in heel Nederland."
+      />
+    </Grid>
+  </Section>
+
+  {/* Over Kiener */}
+  <Section paddingTop="none">
+    <ContentWrapper variant="columns" reverse>
+      <Eyebrow>Over Kiener</Eyebrow>
+      <Heading tag="h2">Slim omgaan met wat je hebt</Heading>
+      <Paragraph>
+        Kiener komt van kien, oftewel slim. We kijken niet naar wat minder gaat, maar naar wat er nog
+        allemaal kan. Met slimme keuzes wordt je wereld groter en het dagelijks leven een stuk makkelijker.
+      </Paragraph>
+      <ButtonWrapper>
+        <Button href={sitePath("/over-kiener/")} emphasis="secondary">Lees meer over Kiener</Button>
+      </ButtonWrapper>
+      <Img slot="column2" src={lunaSera} alt="Sfeervolle slaapkamer met een Luna Sera hoog-laag bed" />
+    </ContentWrapper>
+  </Section>
+
+  {/* Contact */}
+  <Section>
+    <ContentWrapper variant="columns">
+      <Eyebrow>Contact</Eyebrow>
+      <Heading tag="h2">Persoonlijk advies, thuis of in de showroom</Heading>
+      <Paragraph>
+        Twijfel je wat bij je past? Onze adviseurs komen graag bij je langs. Of kom langs in onze
+        showroom in Drachten en probeer alles op je gemak uit.
+      </Paragraph>
+      <ButtonWrapper>
+        <Button href={kienerUrl("/afspraak-maken/", "home-contact")}>Maak een afspraak</Button>
+        <Button href={CONTACT.phoneHref} emphasis="secondary">Bel {CONTACT.phone}</Button>
+      </ButtonWrapper>
+      <Card
+        slot="column2"
+        heading="Kiener showroom"
+        text={`${CONTACT.street}<br />${CONTACT.postalCode} ${CONTACT.city}<br /><br />Telefoon: <a href="${CONTACT.phoneHref}">${CONTACT.phone}</a>`}
+        buttonLabel="Bekijk de showroom"
+        buttonHref={kienerUrl("/showroom/", "home-contact")}
+      />
+    </ContentWrapper>
+  </Section>
+</Layout>

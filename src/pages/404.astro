@@ -1,0 +1,26 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/wrapper/Section.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
+import Button from "@/components/Button.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import { kienerUrl, sitePath } from "@/consts.ts";
+---
+
+<Layout title="Pagina niet gevonden" description="Deze pagina bestaat niet (meer).">
+  <Section paddingTop="large" paddingBottom="large" class="flex-grow">
+    <ContentWrapper centered={true}>
+      <Heading variant="h3" tag="h1" maxWidth={20}>Deze pagina bestaat niet</Heading>
+      <Paragraph variant="large" maxWidth={40}>
+        Misschien is de pagina verhuisd, of klopt de link niet meer. Geen zorgen, je vindt alles terug
+        via de homepagina of op kiener.nl.
+      </Paragraph>
+      <ButtonWrapper>
+        <Button href={sitePath("/")}>Naar de homepagina</Button>
+        <Button href={kienerUrl("/", "404")} emphasis="secondary">Naar kiener.nl</Button>
+      </ButtonWrapper>
+    </ContentWrapper>
+  </Section>
+</Layout>

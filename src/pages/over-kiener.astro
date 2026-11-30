@@ -1,0 +1,140 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/wrapper/Section.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
+import Grid from "@/components/wrapper/Grid.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Button from "@/components/Button.astro";
+import Card from "@/components/item/Card.astro";
+import Img from "@/components/media/Img.astro";
+import Overlay from "@/components/media/Overlay.astro";
+import scootmobiel from "@/assets/images/cat-scootmobielen.webp";
+import lunaSera from "@/assets/images/luna-sera-sfeer.webp";
+import stoel from "@/assets/images/cat-sta-op-stoelen.webp";
+import { CONTACT, kienerUrl } from "@/consts.ts";
+---
+
+<Layout
+  title="Over Kiener"
+  description="Kiener komt van kien: slim. Lees hoe Kiener, met Meneer Kooi als fundament, je helpt om comfortabel en zelfstandig thuis te wonen."
+  schemaType="AboutPage"
+>
+  {/* Intro */}
+  <Section theme="dark" paddingTop="large" paddingBottom="large">
+    <Img slot="background" src={scootmobiel} alt="" loading="eager" fetchPriority="high" />
+    <Overlay slot="background" strength={80} />
+    <ContentWrapper>
+      <Eyebrow>Over Kiener</Eyebrow>
+      <Heading tag="h1" maxWidth={18}>Kien op wat wél kan</Heading>
+      <Paragraph variant="large" maxWidth={52}>
+        Kiener is er voor iedereen die comfortabel en zelfstandig wil blijven wonen. We helpen je met
+        hulpmiddelen die het leven makkelijker maken, en die je ook nog eens graag in huis hebt.
+      </Paragraph>
+    </ContentWrapper>
+  </Section>
+
+  {/* De naam */}
+  <Section>
+    <ContentWrapper variant="columns">
+      <Eyebrow>Waar de naam vandaan komt</Eyebrow>
+      <Heading tag="h2">Kien betekent slim</Heading>
+      <Paragraph>
+        Slim omgaan met wat je hebt, met je energie en met je vrijheid. Dat is waar Kiener voor staat.
+        We hebben één duidelijke wens: jouw leven makkelijker, mooier en een tikje avontuurlijker maken.
+      </Paragraph>
+      <Paragraph>
+        Daarom kijken we niet naar wat minder gaat, maar naar wat er nog allemaal kan. Een stoel die je
+        helpt opstaan, een bed dat met je meebeweegt of een fiets waarmee je weer de natuur in trekt.
+        Kleine keuzes die zorgen voor meer rust thuis en meer zin om eropuit te gaan.
+      </Paragraph>
+      <Img slot="column2" src={lunaSera} alt="Sfeervolle slaapkamer met een hoog-laag bed van Kiener" />
+    </ContentWrapper>
+  </Section>
+
+  {/* Waar we voor staan */}
+  <Section>
+    <ContentWrapper>
+      <Eyebrow>Waar we voor staan</Eyebrow>
+      <Heading tag="h2">Comfort, vrijheid en vertrouwen</Heading>
+    </ContentWrapper>
+    <Grid medium={3}>
+      <Card
+        heading="Comfort dat je ondersteunt"
+        text="Hulpmiddelen die prettig aanvoelen en mooi staan in je huis. Zodat je ze met plezier gebruikt, elke dag weer."
+      />
+      <Card
+        heading="Vrijheid die blijft"
+        text="Zelf je boodschappen doen, een ommetje maken of op visite gaan. Wij zorgen dat je kunt blijven doen wat je leuk vindt."
+      />
+      <Card
+        heading="Vertrouwen dat groeit"
+        text="Je weet dat er een vertrouwd bedrijf achter je staat. Een team dat met je meedenkt en ook na de aankoop voor je klaarstaat."
+      />
+    </Grid>
+  </Section>
+
+  {/* Meneer Kooi */}
+  <Section>
+    <ContentWrapper variant="columns" reverse>
+      <Eyebrow>Meneer Kooi als fundament</Eyebrow>
+      <Heading tag="h2">Jarenlange ervaring, nu bij jou thuis</Heading>
+      <Paragraph>
+        Kiener is onderdeel van Meneer Kooi. Een naam die in de zorg al jaren staat voor kwaliteit,
+        betrouwbaarheid en service die net een stap verder gaat. Meneer Kooi ondersteunt dagelijks
+        zorgorganisaties met hulpmiddelen en onderhoud.
+      </Paragraph>
+      <Paragraph>
+        Met Kiener brengen we diezelfde kennis naar het leven thuis. Ons team van zo'n 70 mensen, van
+        adviseurs tot monteurs, werkt aan hetzelfde doel: jou helpen met oplossingen die passen bij jou
+        en bij de plek waar je woont.
+      </Paragraph>
+      <Img slot="column2" src={stoel} alt="Sta-op stoel van Kiener in een woonkamer" />
+    </ContentWrapper>
+  </Section>
+
+  {/* Zo helpen we je */}
+  <Section paddingTop="none">
+    <ContentWrapper>
+      <Eyebrow>Zo helpen we je</Eyebrow>
+      <Heading tag="h2">Van eerste vraag tot fijn gebruik</Heading>
+    </ContentWrapper>
+    <Grid medium={3}>
+      <Card
+        heading="Advies op maat"
+        text="Een adviseur komt bij je thuis of je bezoekt onze showroom. Samen kijken we wat echt bij je past."
+        buttonLabel="Maak een afspraak"
+        buttonHref={kienerUrl("/afspraak-maken/", "over-kiener")}
+      />
+      <Card
+        heading="Showroom in Drachten"
+        text={`Kom langs op ${CONTACT.street} in ${CONTACT.city} en probeer alles op je gemak uit.`}
+        buttonLabel="Bekijk de showroom"
+        buttonHref={kienerUrl("/showroom/", "over-kiener")}
+      />
+      <Card
+        heading="Bezorging en service"
+        text="Ons eigen team bezorgt en monteert je hulpmiddel. En heb je later een vraag, dan helpen we je verder."
+        buttonLabel="Lees over onze service"
+        buttonHref={kienerUrl("/service/", "over-kiener")}
+      />
+    </Grid>
+  </Section>
+
+  {/* Naar kiener.nl */}
+  <Section theme="brand">
+    <ContentWrapper centered>
+      <Heading tag="h2" maxWidth={24}>Ontdek wat Kiener voor jou kan betekenen</Heading>
+      <Paragraph maxWidth={52}>
+        Op kiener.nl vind je ons complete aanbod, met alle details en prijzen. Liever eerst even praten?
+        Bel ons op {CONTACT.phone}.
+      </Paragraph>
+      <ButtonWrapper>
+        <Button href={kienerUrl("/shop/", "over-kiener")}>Bekijk alle producten</Button>
+        <Button href={CONTACT.phoneHref} emphasis="secondary">Bel {CONTACT.phone}</Button>
+      </ButtonWrapper>
+    </ContentWrapper>
+  </Section>
+</Layout>

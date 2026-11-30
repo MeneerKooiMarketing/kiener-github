@@ -1,0 +1,88 @@
+---
+import Icon from "@/components/media/Icon.astro";
+import check from "@/assets/icons/check.svg";
+import { kienerUrl } from "@/consts.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+
+const { render = true } = Astro.props;
+
+const usps = [
+  { label: "Persoonlijk advies bij jou thuis", href: kienerUrl("/afspraak-maken/", "preheader") },
+  { label: "Eigen bezorg- en montageservice", href: kienerUrl("/service/", "preheader") },
+  { label: "Showroom in Drachten", href: kienerUrl("/showroom/", "preheader") },
+  { label: "Met de kennis van Meneer Kooi", href: kienerUrl("/over-ons/", "preheader") },
+];
+---
+
+{render && (
+  <div class="preheader_wrap">
+    <ul class="preheader_list">
+      {usps.map((usp) => (
+        <li class="preheader_item">
+          <a class="preheader_link text-style-small" href={usp.href}>
+            <Icon src={check} variant="small" />
+            {usp.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+)}
+
+<style is:global>
+  @layer components {
+    .preheader_wrap {
+      display: flex;
+      justify-content: center;
+      padding-inline: var(--site-margin);
+      background-color: var(--accent-500);
+      color: var(--dark-900);
+    }
+
+    .preheader_list {
+      width: 100%;
+      max-width: var(--max-width-main);
+      display: flex;
+      justify-content: center;
+      gap: var(--space-2) var(--space-7);
+      padding-block: var(--space-1);
+      overflow: hidden;
+      @media (width >= 48rem) {
+        justify-content: space-between;
+      }
+    }
+
+    .preheader_item {
+      flex: none;
+      &:not(:first-child) {
+        display: none;
+      }
+      @media (width >= 48rem) {
+        &:nth-child(-n + 3) {
+          display: block;
+        }
+      }
+      @media (width >= 64rem) {
+        &:not(:first-child) {
+          display: block;
+        }
+      }
+    }
+
+    .preheader_link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      font-weight: var(--primary-medium);
+      @media (hover: hover) {
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+</style>
