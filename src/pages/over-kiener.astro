@@ -14,13 +14,58 @@ import Overlay from "@/components/media/Overlay.astro";
 import scootmobiel from "@/assets/images/cat-scootmobielen.webp";
 import lunaSera from "@/assets/images/luna-sera-sfeer.webp";
 import stoel from "@/assets/images/cat-sta-op-stoelen.webp";
-import { CONTACT, kienerUrl } from "@/consts.ts";
+import { CONTACT, MAIN_SITE, kienerUrl } from "@/consts.ts";
+
+const linkGroups = [
+  {
+    title: "Volg Kiener",
+    text: "Video's, nieuws en verhalen over slim en comfortabel wonen.",
+    links: [
+      { label: "YouTube", href: "https://www.youtube.com/@Kiener-hulpmiddelen" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/company/kiener-nl/about/" },
+      { label: "Blog", href: "https://kiener.mataroa.blog/" },
+    ],
+  },
+  {
+    title: "Ervaringen van klanten",
+    text: "Lees wat anderen van Kiener vinden, of deel zelf je ervaring.",
+    links: [
+      { label: "Trustpilot", href: "https://nl.trustpilot.com/review/kiener.nl" },
+      { label: "Trustprofile", href: "https://www.trustprofile.com/nl/webshop/Kiener_4222541" },
+    ],
+  },
+  {
+    title: "Kiener op andere plekken",
+    text: "Meer over Kiener als bedrijf en waar we online te vinden zijn.",
+    links: [
+      { label: "Crunchbase", href: "https://www.crunchbase.com/organization/kiener" },
+      { label: "Disqus", href: "https://disqus.com/by/kiener_hulpmiddelen/about/" },
+    ],
+  },
+];
+
+const organization = {
+  "@type": "Organization",
+  name: "Kiener",
+  url: MAIN_SITE,
+  telephone: "+31881114044",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: CONTACT.street,
+    postalCode: CONTACT.postalCode,
+    addressLocality: CONTACT.city,
+    addressCountry: "NL",
+  },
+  parentOrganization: { "@type": "Organization", name: "Meneer Kooi" },
+  sameAs: linkGroups.flatMap((group) => group.links.map((link) => link.href)),
+};
 ---
 
 <Layout
   title="Over Kiener"
   description="Kiener komt van kien: slim. Lees hoe Kiener, met Meneer Kooi als fundament, je helpt om comfortabel en zelfstandig thuis te wonen."
   schemaType="AboutPage"
+  schema={{ about: organization }}
 >
   {/* Intro */}
   <Section theme="dark" paddingTop="large" paddingBottom="large">
@@ -136,5 +181,28 @@ import { CONTACT, kienerUrl } from "@/consts.ts";
         <Button href={CONTACT.phoneHref} emphasis="secondary">Bel {CONTACT.phone}</Button>
       </ButtonWrapper>
     </ContentWrapper>
+  </Section>
+
+  {/* Kiener online */}
+  <Section>
+    <ContentWrapper>
+      <Eyebrow>Kiener online</Eyebrow>
+      <Heading tag="h2">Hier vind je ons ook</Heading>
+    </ContentWrapper>
+    <Grid medium={3}>
+      {linkGroups.map((group) => (
+        <ContentWrapper>
+          <Heading tag="h3" variant="h5">{group.title}</Heading>
+          <Paragraph>{group.text}</Paragraph>
+          <ButtonWrapper>
+            {group.links.map((link) => (
+              <Button href={link.href} variant="link" rel="me noopener" target="_blank">
+                {link.label}
+              </Button>
+            ))}
+          </ButtonWrapper>
+        </ContentWrapper>
+      ))}
+    </Grid>
   </Section>
 </Layout>
